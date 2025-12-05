@@ -1,0 +1,150 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: purple;
+  min-height: 100vh;
+}
+
+.main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.puzzle-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+h1 {
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-size: 2.5rem;
+}
+
+.puzzle {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+  width: 330px;
+  height: 330px;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+}
+
+.piece {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+  cursor: grab;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+  border-radius: 15px;
+}
+
+.piece:nth-child(1) {
+  background-color: #ee5a5a;
+}
+.piece:nth-child(2) {
+  background-color: #44a08d;
+}
+.piece:nth-child(3) {
+  background-color: #2980b9;
+}
+.piece:nth-child(4) {
+  background-color: #00b09b;
+}
+.piece:nth-child(5) {
+  background-color: #f0932b;
+}
+.piece:nth-child(6) {
+  background-color: #6c5ce7;
+}
+.piece:nth-child(7) {
+  background-color: #e84393;
+}
+.piece:nth-child(8) {
+  background-color: #0984e3;
+}
+.piece:nth-child(9) {
+  background-color: #e17055;
+}
+
+.piece:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.piece:active {
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+.piece.dragging {
+  opacity: 0.5;
+  transform: scale(1.1);
+}
+
+.piece.drag-over {
+  border: 3px dashed white;
+}
+
+.button-group {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.upload-btn,
+.shuffle-btn,
+.preview-btn {
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #667eea;
+  background: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.upload-btn:hover,
+.shuffle-btn:hover,
+.preview-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  background: #f8f9fa;
+}
+
+.upload-btn:active,
+.shuffle-btn:active,
+.preview-btn:active {
+  transform: translateY(0);
+}
+
+.preview-btn {
+  color: #667eea;
+}
+
+.piece.has-image {
+  background-color: transparent;
+}
