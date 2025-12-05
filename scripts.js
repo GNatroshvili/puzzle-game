@@ -3,41 +3,46 @@ const pieces = document.querySelectorAll(".piece");
 const imageUpload = document.getElementById("imageUpload");
 
 let draggedPiece = null;
-let uploadedImages = [];
+let uploadedImage = null;
 
 imageUpload.addEventListener("change", function (e) {
-  const files = Array.from(e.target.files);
+  const file = e.target.files[0];
+  if (!file) return;
 
-  if (files.length === 0) return;
-
-  files.forEach((file, fileIndex) => {
-    if (fileIndex >= 9) return;
-
-    const reader = new FileReader();
-    reader.onload = function (event) {
-      const imageIndex = uploadedImages.length;
-      if (imageIndex < 9) {
-        uploadedImages.push(event.target.result);
-        applyImageToPiece(imageIndex, event.target.result);
-      }
-    };
-    reader.readAsDataURL(file);
-  });
+  const reader = new FileReader();
+  reader.onload = function (event) {
+    uploadedImage = event.target.result;
+    splitImageIntoPieces(uploadedImage);
+  };
+  reader.readAsDataURL(file);
 });
 
-function applyImageToPiece(pieceIndex, imageSrc) {
-  const piece = document.querySelector(`.piece[data-index="${pieceIndex}"]`);
+function splitImageIntoPieces(imageSrc) {
+  const img = new Image();
+  img.onload = function () {
+    const pieceSize = 100;
+    const allPieces = document.querySelectorAll(".piece");
 
-  if (piece) {
-    piece.style.backgroundImage = `url(${imageSrc})`;
-    piece.style.backgroundSize = "cover";
-    piece.style.backgroundPosition = "center";
-    piece.textContent = "";
-  }
+    allPieces.forEach((piece) => {
+      const index = parseInt(piece.getAttribute("data-index"));
+      const row = Math.floor(index / 3);
+      const col = index % 3;
+
+      piece.style.backgroundImage = `url(${imageSrc})`;
+      piece.style.backgroundSize = `${pieceSize * 3}px ${pieceSize * 3}px`;
+      piece.style.backgroundPosition = `-${col * pieceSize}px -${
+        row * pieceSize
+      }px`;
+      piece.textContent = "";
+    });
+
+    shufflePuzzle();
+  };
+  img.src = imageSrc;
 }
 
 function resetPuzzle() {
-  uploadedImages = [];
+  uploadedImage = null;
   const allPieces = document.querySelectorAll(".piece");
   allPieces.forEach((piece, index) => {
     piece.style.backgroundImage = "";
@@ -120,19 +125,32 @@ function previewPuzzle() {
   allPieces.forEach((piece) => {
     puzzle.appendChild(piece);
   });
+  checkWin();
 }
 
 function checkWin() {
   const currentPieces = [...puzzle.children];
   const isWin = currentPieces.every((piece, index) => {
-    return parseInt(piece.textContent) === index + 1;
+    const pieceIndex = parseInt(piece.getAttribute("data-index"));
+    return pieceIndex === index;
   });
 
   if (isWin) {
     setTimeout(() => {
-      alert("Congratulations You solved the puzzle");
-    }, 100);
+      showWinModal();
+    }, 300);
   }
+}
+
+function showWinModal() {
+  const modal = document.getElementById("winModal");
+  modal.classList.add("show");
+}
+
+function closeWinModal() {
+  const modal = document.getElementById("winModal");
+  modal.classList.remove("show");
+  shufflePuzzle();
 }
 
 shufflePuzzle();

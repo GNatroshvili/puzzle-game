@@ -5,19 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>9-Piece Puzzle Game</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="reset.css" />
   </head>
   <body>
     <div class="main">
       <div class="puzzle-container">
         <h1>Puzzle Master</h1>
         <div class="button-group">
-          <input
-            type="file"
-            id="imageUpload"
-            accept="image/*"
-            multiple
-            hidden
-          />
+          <input type="file" id="imageUpload" accept="image/*" hidden />
           <button
             class="upload-btn"
             onclick="document.getElementById('imageUpload').click()"
@@ -38,6 +33,15 @@
           <div class="piece" data-index="7" draggable="true">8</div>
           <div class="piece" data-index="8" draggable="true">9</div>
         </div>
+      </div>
+    </div>
+    <div id="winModal" class="win-modal">
+      <div class="win-content">
+        <h2>Congratulations!</h2>
+        <p>You solved the puzzle!</p>
+        <button class="play-again-btn" onclick="closeWinModal()">
+          Play Again
+        </button>
       </div>
     </div>
     <script src="scripts.js"></script>
